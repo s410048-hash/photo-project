@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>從零開始的視覺敘事｜構圖、光線與濾鏡在風景與人像攝影中的應用研究</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Sans TC 與 Noto Serif TC 營造攝影作品集質感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            paper: '#F7F5F0',      // 米白底色
+            stonebg: '#EFECE6',    // 淺暖灰區塊背景
+            charcoal: '#242321',   // 深炭灰主文字
+            muted: '#66635E',      // 次要文字
+            amberaccent: '#C97A3E',// 柔和暖橘/琥珀色點綴
+            amberhover: '#B06730',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 自訂滑桿樣式，提升互動實驗室的視覺質感 */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #DFDCD5;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #C97A3E;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(36, 35, 33, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #C97A3E;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(36, 35, 33, 0.25);
+    }
+    /* 三分法網格輔助線 */
+    .rule-of-thirds-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.45) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+    }
+  </style>
+</head>
+<body class="bg-paper text-charcoal font-sans antialiased selection:bg-amberaccent selection:text-white">
+
+  <!-- 1. 導覽列 (Navbar) -->
+  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-charcoal text-paper flex items-center justify-center font-serif text-sm tracking-widest group-hover:bg-amberaccent transition-colors">
+          鏡
+        </span>
+        <div class="leading-tight">
+          <span class="block font-serif font-bold text-sm sm:text-base tracking-wide">從零開始的視覺敘事</span>
+          <span class="block text-[11px] text-muted tracking-wider">115學年度自主學習專題</span>
+        </div>
+      </a>
+
+      <!-- 桌面版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-charcoal/80">
+        <a href="#about" class="hover:text-amberaccent transition-colors">專題簡介</a>
+        <a href="#timeline" class="hover:text-amberaccent transition-colors">18週歷程</a>
+        <a href="#lab" class="hover:text-amberaccent transition-colors">互動實驗室</a>
+        <a href="#records" class="hover:text-amberaccent transition-colors">紀錄表</a>
+        <a href="#outcomes" class="hover:text-amberaccent transition-colors">成果與展覽</a>
+      </nav>
+
+      <!-- 手機版選單按鈕 -->
+      <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-charcoal/5 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-charcoal/10 bg-paper px-4 py-3 space-y-2">
+      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-stonebg text-sm font-medium">專題簡介</a>
+      <a href="#timeline" class="block py-2 px-3 rounded-lg hover:bg-stonebg text-sm font-medium">18週歷程</a>
+      <a href="#lab" class="block py-2 px-3 rounded-lg hover:bg-stonebg text-sm font-medium">互動實驗室</a>
+      <a href="#records" class="block py-2 px-3 rounded-lg hover:bg-stonebg text-sm font-medium">紀錄表</a>
+      <a href="#outcomes" class="block py-2 px-3 rounded-lg hover:bg-stonebg text-sm font-medium">成果與展覽</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 首頁橫幅 (Hero Section) -->
+    <section id="hero" class="relative overflow-hidden py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-charcoal/10">
+      <!-- 微妙的攝影觀景窗裝飾角標 -->
+      <div class="hidden sm:block pointer-events-none absolute top-8 left-8 w-8 h-8 border-t-2 border-l-2 border-charcoal/20"></div>
+      <div class="hidden sm:block pointer-events-none absolute top-8 right-8 w-8 h-8 border-t-2 border-r-2 border-charcoal/20"></div>
+      <div class="hidden sm:block pointer-events-none absolute bottom-8 left-8 w-8 h-8 border-b-2 border-l-2 border-charcoal/20"></div>
+      <div class="hidden sm:block pointer-events-none absolute bottom-8 right-8 w-8 h-8 border-b-2 border-r-2 border-charcoal/20"></div>
+
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stonebg border border-charcoal/10 text-xs font-medium tracking-widest text-muted mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-amberaccent"></span>
+          攝影自主學習團隊（創作者代稱）｜115學年度自主學習專題
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-charcoal leading-tight mb-6">
+          從零開始的視覺敘事
+        </h1>
+
+        <p class="text-lg sm:text-xl font-medium text-amberaccent mb-6 tracking-wide">
+          構圖、光線與濾鏡在風景與人像攝影中的應用研究
+        </p>
+
+        <p class="max-w-2xl mx-auto text-sm sm:text-base text-muted leading-relaxed mb-10">
+          透過實際拍照對比，結合「數學幾何構圖」與「美術色彩學」，系統化測試不同構圖、光線角度與濾鏡效果對色彩、明暗與情緒氛圍的影響，完整記錄從零基礎開始的攝影學習歷程。
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#lab" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-charcoal text-paper text-sm font-medium tracking-wide hover:bg-amberaccent transition-colors shadow-sm">
+            進入互動修圖實驗室
+          </a>
+          <a href="#timeline" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-transparent border border-charcoal/25 text-charcoal text-sm font-medium tracking-wide hover:border-charcoal transition-colors">
+            瀏覽 18 週研究歷程
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 專題簡介與設備 -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-bold tracking-[0.2em] text-amberaccent uppercase">About Project</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">專題簡介與設備</h2>
+        <div class="w-12 h-0.5 bg-amberaccent mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- 卡片 1：研究動機與方法 -->
+        <article class="bg-white rounded-2xl p-7 border border-charcoal/8 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <div class="w-11 h-11 rounded-xl bg-stonebg flex items-center justify-center text-amberaccent mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-3">研究動機與方法</h3>
+          <p class="text-sm text-muted leading-relaxed flex-1">
+            從零基礎出發，先學習攝影基礎理論與軟體操作，再以「控制變因」的方式進行實拍對比。依序測試構圖、自然光／棚燈角度與數位濾鏡，詳細記錄拍攝條件、數據變化與個人情緒感受。
+          </p>
+        </article>
+
+        <!-- 卡片 2：跨領域連結 -->
+        <article class="bg-white rounded-2xl p-7 border border-charcoal/8 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <div class="w-11 h-11 rounded-xl bg-stonebg flex items-center justify-center text-amberaccent mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-3">跨領域連結</h3>
+          <p class="text-sm text-muted leading-relaxed flex-1">
+            結合<strong class="text-charcoal font-medium">數學幾何構圖</strong>（三分法比例、引導線方向與畫面留白平衡）與<strong class="text-charcoal font-medium">美術色彩學</strong>（色溫冷暖對比、明暗層次與色彩飽和度），理解視覺敘事背後的科學與美學原理。
+          </p>
+        </article>
+
+        <!-- 卡片 3：使用設備 -->
+        <article class="bg-white rounded-2xl p-7 border border-charcoal/8 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <div class="w-11 h-11 rounded-xl bg-stonebg flex items-center justify-center text-amberaccent mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-3">使用設備</h3>
+          <ul class="text-sm text-muted leading-relaxed space-y-2 flex-1">
+            <li class="flex items-start gap-2">
+              <span class="text-amberaccent font-bold">•</span>
+              <span><strong>拍攝工具：</strong>智慧型手機、數位相機（視取得情況搭配使用）</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amberaccent font-bold">•</span>
+              <span><strong>光源環境：</strong>戶外自然光（正午/陰天/黃昏）與室內攝影棚燈</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amberaccent font-bold">•</span>
+              <span><strong>後製與整理：</strong>修圖軟體 App、電腦排版與照片儲存空間</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 18週研究歷程時間軸 (可依階段篩選) -->
+    <section id="timeline" class="py-16 sm:py-24 bg-stonebg border-y border-charcoal/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div>
+            <span class="text-xs font-bold tracking-[0.2em] text-amberaccent uppercase">18-Week Roadmap</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">18 週研究歷程時間軸</h2>
+            <div class="w-12 h-0.5 bg-amberaccent mt-4"></div>
+          </div>
+          <p class="text-sm text-muted max-w-md">
+            點擊下方階段按鈕，快速篩選各時期的實驗任務與學習重點。
+          </p>
+        </div>
+
+        <!-- 階段篩選按鈕列 -->
+        <div id="timeline-filters" class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="研究階段篩選">
+          <button data-phase="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-charcoal text-paper shadow-sm">
+            全部 (18週)
+          </button>
+          <button data-phase="planning" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-white text-charcoal/80 border border-charcoal/15 hover:border-amberaccent">
+            規劃籌備 (第1-4週)
+          </button>
+          <button data-phase="composition" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-white text-charcoal/80 border border-charcoal/15 hover:border-amberaccent">
+            構圖實驗 (第5-7週)
+          </button>
+          <button data-phase="lighting" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-white text-charcoal/80 border border-charcoal/15 hover:border-amberaccent">
+            光線實驗 (第8-11週)
+          </button>
+          <button data-phase="filter" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-white text-charcoal/80 border border-charcoal/15 hover:border-amberaccent">
+            濾鏡實驗 (第12-14週)
+          </button>
+          <button data-phase="exhibition" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-white text-charcoal/80 border border-charcoal/15 hover:border-amberaccent">
+            成果展覽 (第15-18週)
+          </button>
+        </div>
+
+        <!-- 時間軸卡片容器 (由 JS 動態渲染) -->
+        <div id="timeline-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- JavaScript 將在此插入 18 週內容 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 互動式修圖與濾鏡實驗室 -->
+    <section id="lab" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-bold tracking-[0.2em] text-amberaccent uppercase">Interactive Lab</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">互動式修圖與濾鏡實驗室</h2>
+        <div class="w-12 h-0.5 bg-amberaccent mt-4"></div>
+        <p class="text-sm text-muted mt-4 max-w-2xl">
+          拖曳下方四大數位修圖參數滑桿，或套用預設濾鏡，即時感受曝光、對比、飽和度與色溫如何改變同一張風景畫面的情緒氛圍。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-charcoal/10 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- 左側：SVG 風景畫布展示區 -->
+          <div class="lg:col-span-7 bg-charcoal p-4 sm:p-6 flex flex-col justify-between">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg aspect-[16/10] bg-[#1e1d1b]">
+              <!-- SVG 風景插畫 -->
+              <svg id="lab-svg" viewBox="0 0 800 500" class="w-full h-full object-cover transition-all duration-150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="互動風景攝影範例插畫">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4A6B8A" />
+                    <stop offset="55%" stop-color="#C99B7B" />
+                    <stop offset="100%" stop-color="#F2CBA0" />
+                  </linearGradient>
+                  <linearGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.95" />
+                    <stop offset="40%" stop-color="#F5B971" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#F5B971" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="lakeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#D9A882" />
+                    <stop offset="35%" stop-color="#6B7E8C" />
+                    <stop offset="100%" stop-color="#2D363D" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 天空背景 -->
+                <rect width="800" height="330" fill="url(#skyGrad)" />
+
+                <!-- 太陽與光暈 (位於三分法交叉點附近) -->
+                <circle cx="533" cy="175" r="110" fill="url(#sunGlow)" />
+                <circle cx="533" cy="175" r="36" fill="#FFF7DF" />
+
+                <!-- 柔雲 -->
+                <path d="M90 120 Q130 95 180 112 Q220 98 265 118 Q210 126 150 124 Z" fill="#FBE5CB" opacity="0.55" />
+                <path d="M580 95 Q625 75 675 90 Q715 80 755 98 Q690 105 620 102 Z" fill="#FBE5CB" opacity="0.4" />
+
+                <!-- 遠山 -->
+                <path d="M0 320 L140 215 L260 275 L410 190 L570 285 L710 210 L800 265 L800 330 L0 330 Z" fill="#5D6673" />
+                <!-- 中景山巒 -->
+                <path d="M0 330 L110 250 L230 295 L340 235 L490 315 L630 255 L800 310 L800 330 Z" fill="#3D454F" />
+                <!-- 山頂受光面 -->
+                <path d="M410 190 L465 225 L418 242 Z" fill="#E8BA92" opacity="0.45" />
+                <path d="M710 210 L750 235 L712 248 Z" fill="#E8BA92" opacity="0.35" />
+
+                <!-- 湖泊水面 -->
+                <rect x="0" y="330" width="800" height="170" fill="url(#lakeGrad)" />
+                <!-- 水面反光波紋 -->
+                <ellipse cx="533" cy="355" rx="58" ry="6" fill="#FCE3B8" opacity="0.65" />
+                <ellipse cx="533" cy="378" rx="45" ry="4" fill="#FCE3B8" opacity="0.45" />
+                <ellipse cx="533" cy="402" rx="34" ry="3.5" fill="#FCE3B8" opacity="0.3" />
+                <ellipse cx="533" cy="428" rx="22" ry="2.5" fill="#FCE3B8" opacity="0.2" />
+
+                <!-- 前景引導線（木棧道／小路） -->
+                <path d="M0 445 L260 332 L292 332 L115 500 L0 500 Z" fill="#2A2622" />
+                <!-- 左側前景樹影 -->
+                <path d="M45 430 L68 310 L92 430 Z" fill="#1F2421" />
+                <path d="M82 415 L102 335 L122 415 Z" fill="#262C28" />
+                <!-- 右側前景岸邊 -->
+                <path d="M620 500 L720 435 L800 415 L800 500 Z" fill="#21201E" />
+                <!-- 湖面小船（視覺焦點） -->
+                <path d="M445 362 L495 362 L485 371 L455 371 Z" fill="#1E1D1B" />
+                <line x1="470" y1="362" x2="470" y2="345" stroke="#1E1D1B" stroke-width="2" />
+              </svg>
+
+              <!-- 色溫疊加層 (Warm/Cool 模擬) -->
+              <div id="temp-overlay" class="pointer-events-none absolute inset-0 mix-blend-color transition-opacity duration-150" style="background-color: transparent; opacity: 0;"></div>
+
+              <!-- 三分法輔助線開關層 -->
+              <div id="grid-overlay" class="pointer-events-none absolute inset-0 rule-of-thirds-grid opacity-0 transition-opacity duration-200"></div>
+
+              <!-- 畫布左下角標籤 -->
+              <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-charcoal/70 backdrop-blur-sm text-paper text-[11px] tracking-wider flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amberaccent"></span>
+                <span id="active-preset-label">目前效果：原圖</span>
+              </div>
+            </div>
+
+            <!-- 畫布底部工具列 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-4 px-1">
+              <label class="inline-flex items-center gap-2 text-xs text-paper/80 cursor-pointer select-none">
+                <input type="checkbox" id="toggle-grid" class="rounded accent-amberaccent w-4 h-4" />
+                顯示三分法構圖參考線
+              </label>
+              <span class="text-[11px] text-paper/50 tracking-wider font-mono" id="css-filter-readout">
+                CSS: brightness(100%) contrast(100%) saturate(100%)
+              </span>
+            </div>
+          </div>
+
+          <!-- 右側：參數滑桿與預設濾鏡控制區 -->
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-white">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="font-serif text-lg font-bold">參數調整面板</h3>
+                <button id="reset-lab-btn" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-stonebg hover:bg-charcoal hover:text-paper text-charcoal transition-colors">
+                  一鍵重設原圖
+                </button>
+              </div>
+
+              <!-- 預設濾鏡按鈕 -->
+              <div class="mb-7">
+                <p class="text-xs font-bold text-muted tracking-wider uppercase mb-3">預設濾鏡</p>
+                <div class="flex flex-wrap gap-2">
+                  <button data-preset="original" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-charcoal bg-charcoal text-paper transition-colors">原圖</button>
+                  <button data-preset="sunny" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-charcoal/15 bg-paper hover:border-amberaccent transition-colors">晴天暖陽</button>
+                  <button data-preset="cloudy" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-charcoal/15 bg-paper hover:border-amberaccent transition-colors">陰天冷調</button>
+                  <button data-preset="sunset" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-charcoal/15 bg-paper hover:border-amberaccent transition-colors">黃昏氛圍</button>
+                  <button data-preset="bw" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-charcoal/15 bg-paper hover:border-amberaccent transition-colors">黑白高對比</button>
+                </div>
+              </div>
+
+              <!-- 四大參數滑桿 -->
+              <div class="space-y-5">
+                <!-- 曝光 (Brightness) -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <label for="slider-brightness" class="font-medium text-charcoal">曝光 (Brightness)</label>
+                    <span id="val-brightness" class="font-mono text-amberaccent font-bold">100%</span>
+                  </div>
+                  <input id="slider-brightness" type="range" min="50" max="150" value="100" class="studio-slider" />
+                </div>
+
+                <!-- 對比 (Contrast) -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <label for="slider-contrast" class="font-medium text-charcoal">對比 (Contrast)</label>
+                    <span id="val-contrast" class="font-mono text-amberaccent font-bold">100%</span>
+                  </div>
+                  <input id="slider-contrast" type="range" min="50" max="180" value="100" class="studio-slider" />
+                </div>
+
+                <!-- 飽和度 (Saturate) -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <label for="slider-saturate" class="font-medium text-charcoal">飽和度 (Saturate)</label>
+                    <span id="val-saturate" class="font-mono text-amberaccent font-bold">100%</span>
+                  </div>
+                  <input id="slider-saturate" type="range" min="0" max="200" value="100" class="studio-slider" />
+                </div>
+
+                <!-- 色溫 (Warm/Cool) -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <label for="slider-temp" class="font-medium text-charcoal">色溫 (冷藍 ⇄ 暖橘)</label>
+                    <span id="val-temp" class="font-mono text-amberaccent font-bold">0</span>
+                  </div>
+                  <input id="slider-temp" type="range" min="-50" max="50" value="0" class="studio-slider" />
+                  <div class="flex justify-between text-[10px] text-muted mt-1">
+                    <span>冷色調 (-50)</span>
+                    <span>中性 (0)</span>
+                    <span>暖色調 (+50)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 p-4 rounded-xl bg-stonebg text-xs text-muted leading-relaxed">
+              <strong class="text-charcoal">小觀察：</strong>當色溫偏向負值並降低飽和度時，畫面會呈現冷靜、疏離的陰天情緒；反之提高暖色溫與適度對比，則能營造黃昏或晴天的溫暖敘事感。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 攝影實驗比較紀錄表 (範本) -->
+    <section id="records" class="py-16 sm:py-24 bg-stonebg border-y border-charcoal/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold tracking-[0.2em] text-amberaccent uppercase">Experiment Log</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">攝影實驗比較紀錄表（範本）</h2>
+          <div class="w-12 h-0.5 bg-amberaccent mt-4"></div>
+          <p class="text-sm text-muted mt-4 max-w-2xl">
+            本表格供日後實拍實驗時記錄使用，可將範例文字替換為實際拍攝的數據、原圖對照與個人觀察心得。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-charcoal/10 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="bg-charcoal text-paper text-xs sm:text-sm tracking-wider">
+                  <th class="py-4 px-5 font-medium w-[18%]">實驗類別</th>
+                  <th class="py-4 px-5 font-medium w-[24%]">拍攝／修圖條件</th>
+                  <th class="py-4 px-5 font-medium w-[30%]">色彩與明暗觀察</th>
+                  <th class="py-4 px-5 font-medium w-[28%]">情緒氛圍感受</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-charcoal/10 text-sm">
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="py-4 px-5 font-bold text-charcoal">
+                    風景構圖實驗
+                    <span class="block text-xs font-normal text-amberaccent mt-0.5">第 5 週（範例）</span>
+                  </td>
+                  <td class="py-4 px-5 text-muted">三分法 vs. 引導線 vs. 留白構圖；同一風景與焦段</td>
+                  <td class="py-4 px-5 text-charcoal/85">留白構圖保留較多天空亮部，畫面主體與背景對比清晰。</td>
+                  <td class="py-4 px-5 text-charcoal/85">三分法穩定耐看；引導線具延伸感；留白則帶來寧靜呼吸空間。</td>
+                </tr>
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="py-4 px-5 font-bold text-charcoal">
+                    自然光線實驗
+                    <span class="block text-xs font-normal text-amberaccent mt-0.5">第 9 週（範例）</span>
+                  </td>
+                  <td class="py-4 px-5 text-muted">晴天正午、陰天、黃昏；固定同一取景角度</td>
+                  <td class="py-4 px-5 text-charcoal/85">正午光影反差最大；陰天光線柔和均勻；黃昏整體偏暖金橘色調。</td>
+                  <td class="py-4 px-5 text-charcoal/85">正午明亮有活力、陰天帶點沉靜憂鬱、黃昏則富有溫柔故事感。</td>
+                </tr>
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="py-4 px-5 font-bold text-charcoal">
+                    人像棚燈實驗
+                    <span class="block text-xs font-normal text-amberaccent mt-0.5">第 10 週（範例）</span>
+                  </td>
+                  <td class="py-4 px-5 text-muted">正面光、側面光、背光；室內固定背景</td>
+                  <td class="py-4 px-5 text-charcoal/85">側面光在臉部形成明顯明暗交界；背光產生輪廓光邊緣。</td>
+                  <td class="py-4 px-5 text-charcoal/85">正面光親切清晰；側面光立體感與戲劇張力強；背光夢幻柔和。</td>
+                </tr>
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="py-4 px-5 font-bold text-charcoal">
+                    濾鏡色彩實驗
+                    <span class="block text-xs font-normal text-amberaccent mt-0.5">第 13-14 週（範本）</span>
+                  </td>
+                  <td class="py-4 px-5 text-muted italic">（請填入：曝光 / 對比 / 飽和度 / 色溫數值）</td>
+                  <td class="py-4 px-5 text-muted italic">（請填入：膚色變化、暗部細節或天空色彩差異）</td>
+                  <td class="py-4 px-5 text-muted italic">（請填入：套用濾鏡前後的情緒轉變觀察）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 預期成果與展覽 -->
+    <section id="outcomes" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-bold tracking-[0.2em] text-amberaccent uppercase">Expected Outcomes</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">預期成果與展覽</h2>
+        <div class="w-12 h-0.5 bg-amberaccent mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 成果 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-charcoal/8 shadow-sm hover:border-amberaccent/50 transition-colors">
+          <div class="font-serif text-3xl font-bold text-amberaccent/80 mb-3">01</div>
+          <h3 class="font-serif text-lg font-bold mb-2">攝影作品集</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            完成《從零開始的視覺敘事》作品集（含電子檔與實體輸出），呈現「原圖 vs. 實驗組」的對照照片與解析。
+          </p>
+        </div>
+
+        <!-- 成果 2 -->
+        <div class="bg-white rounded-2xl p-6 border border-charcoal/8 shadow-sm hover:border-amberaccent/50 transition-colors">
+          <div class="font-serif text-3xl font-bold text-amberaccent/80 mb-3">02</div>
+          <h3 class="font-serif text-lg font-bold mb-2">實驗比較紀錄表</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            建立系統化的「攝影實驗比較紀錄表」，量化並質性分析構圖、光線與濾鏡對色彩與情緒氛圍的影響。
+          </p>
+        </div>
+
+        <!-- 成果 3 -->
+        <div class="bg-white rounded-2xl p-6 border border-charcoal/8 shadow-sm hover:border-amberaccent/50 transition-colors">
+          <div class="font-serif text-3xl font-bold text-amberaccent/80 mb-3">03</div>
+          <h3 class="font-serif text-lg font-bold mb-2">心得與反思報告</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            詳述從零摸索的歷程、遇到的困難與解決方法，以及結合數學幾何構圖與美術色彩學的跨領域收穫。
+          </p>
+        </div>
+
+        <!-- 成果 4 -->
+        <div class="bg-white rounded-2xl p-6 border border-charcoal/8 shadow-sm hover:border-amberaccent/50 transition-colors">
+          <div class="font-serif text-3xl font-bold text-amberaccent/80 mb-3">04</div>
+          <h3 class="font-serif text-lg font-bold mb-2">校內靜態成果展</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            以校內「靜態展」形式展示代表性對照作品，讓觀者直觀感受不同攝影變因與濾鏡帶來的視覺敘事魅力。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. 頁尾 (Footer) -->
+  <footer class="bg-charcoal text-paper/80 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif text-base text-paper font-bold tracking-wide">從零開始的視覺敘事</p>
+        <p class="text-xs text-paper/60 mt-1">構圖、光線與濾鏡在風景與人像攝影中的應用研究</p>
+      </div>
+      <div class="text-xs text-paper/60 tracking-wider">
+        GitHub Pages 靜態網站範本｜115學年度自主學習專題
+      </div>
+    </div>
+  </footer>
+
+  <!-- 互動腳本 -->
+  <script>
+    // 1. 手機版選單切換
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. 18週研究歷程資料與篩選功能
+    const weeksData = [
+      { week: 1, phase: 'planning', phaseName: '規劃籌備', title: '確認研究主題與目標' },
+      { week: 2, phase: 'planning', phaseName: '規劃籌備', title: '蒐集攝影構圖、光線與濾鏡相關入門資料' },
+      { week: 3, phase: 'planning', phaseName: '規劃籌備', title: '認識拍攝工具與修圖軟體' },
+      { week: 4, phase: 'planning', phaseName: '規劃籌備', title: '規劃拍攝主題與方法' },
+      { week: 5, phase: 'composition', phaseName: '構圖實驗', title: '第一階段基礎拍攝：比較三分法、引導線與留白構圖的視覺差異' },
+      { week: 6, phase: 'composition', phaseName: '構圖實驗', title: '人像構圖實驗：比較特寫、半身與全身帶景的敘事感差異' },
+      { week: 7, phase: 'composition', phaseName: '構圖實驗', title: '整理構圖實驗照片，撰寫幾何比例與視覺引導觀察' },
+      { week: 8, phase: 'lighting', phaseName: '光線實驗', title: '光線基礎認識：認識順光、側光、逆光與攝影棚燈基本操作' },
+      { week: 9, phase: 'lighting', phaseName: '光線實驗', title: '風景光線實驗（自然光）：比較晴天正午、陰天與黃昏時段的色彩與明暗變化' },
+      { week: 10, phase: 'lighting', phaseName: '光線實驗', title: '人像光線實驗（攝影棚燈）：改變正面光、側面光、背光角度，觀察立體感與情緒差異' },
+      { week: 11, phase: 'lighting', phaseName: '光線實驗', title: '光線實驗整理：比較戶外自然光與室內棚燈效果並寫下心得' },
+      { week: 12, phase: 'filter', phaseName: '濾鏡實驗', title: '認識數位修圖四大參數（色溫、曝光、飽和度、對比）與濾鏡原理' },
+      { week: 13, phase: 'filter', phaseName: '濾鏡實驗', title: '風景濾鏡實驗：同一原圖套用不同濾鏡，記錄色彩數值與氛圍差異' },
+      { week: 14, phase: 'filter', phaseName: '濾鏡實驗', title: '人像濾鏡實驗：同一原圖套用不同濾鏡，觀察膚色與人物情緒轉變' },
+      { week: 15, phase: 'exhibition', phaseName: '成果展覽', title: '綜合應用實拍：結合構圖、光線與濾鏡完成專題代表作拍攝' },
+      { week: 16, phase: 'exhibition', phaseName: '成果展覽', title: '挑選各階段最具代表性之對照作品，建立作品集版面編排' },
+      { week: 17, phase: 'exhibition', phaseName: '成果展覽', title: '撰寫完整影像分析、跨領域學習心得與過程問題解決反思' },
+      { week: 18, phase: 'exhibition', phaseName: '成果展覽', title: '檢查修正作品集並印製/輸出，完成校內靜態成果展示' }
+    ];
+
+    const timelineGrid = document.getElementById('timeline-grid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    function renderTimeline(filterPhase = 'all') {
+      const filtered = filterPhase === 'all'
+        ? weeksData
+        : weeksData.filter(item => item.phase === filterPhase);
+
+      timelineGrid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl p-5 border border-charcoal/8 shadow-sm hover:border-amberaccent/50 transition-all flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-charcoal text-paper">
+              第 ${String(item.week).padStart(2, '0')} 週
+            </span>
+            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-stonebg text-amberaccent">
+              ${item.phaseName}
+            </span>
+          </div>
+          <p class="text-sm text-charcoal leading-relaxed font-medium">
+            ${item.title}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-paper', 'shadow-sm');
+          b.classList.add('bg-white', 'text-charcoal/80', 'border', 'border-charcoal/15');
+        });
+        btn.classList.remove('bg-white', 'text-charcoal/80', 'border', 'border-charcoal/15');
+        btn.classList.add('bg-charcoal', 'text-paper', 'shadow-sm');
+        renderTimeline(btn.dataset.phase);
+      });
+    });
+
+    // 初始化渲染全部 18 週
+    renderTimeline('all');
+
+    // 3. 互動式修圖與濾鏡實驗室邏輯
+    const labSvg = document.getElementById('lab-svg');
+    const tempOverlay = document.getElementById('temp-overlay');
+    const gridOverlay = document.getElementById('grid-overlay');
+    const toggleGrid = document.getElementById('toggle-grid');
+    const readout = document.getElementById('css-filter-readout');
+    const activePresetLabel = document.getElementById('active-preset-label');
+
+    const sliders = {
+      brightness: document.getElementById('slider-brightness'),
+      contrast: document.getElementById('slider-contrast'),
+      saturate: document.getElementById('slider-saturate'),
+      temp: document.getElementById('slider-temp'),
+    };
+    const vals = {
+      brightness: document.getElementById('val-brightness'),
+      contrast: document.getElementById('val-contrast'),
+      saturate: document.getElementById('val-saturate'),
+      temp: document.getElementById('val-temp'),
+    };
+
+    const presets = {
+      original: { label: '原圖', brightness: 100, contrast: 100, saturate: 100, temp: 0 },
+      sunny:    { label: '晴天暖陽', brightness: 112, contrast: 110, saturate: 125, temp: 22 },
+      cloudy:   { label: '陰天冷調', brightness: 94, contrast: 90, saturate: 75, temp: -28 },
+      sunset:   { label: '黃昏氛圍', brightness: 96, contrast: 118, saturate: 135, temp: 42 },
+      bw:       { label: '黑白高對比', brightness: 104, contrast: 145, saturate: 0, temp: 0 },
+    };
+
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const resetLabBtn = document.getElementById('reset-lab-btn');
+
+    function updateLabVisuals(labelText = '自訂參數') {
+      const b = Number(sliders.brightness.value);
+      const c = Number(sliders.contrast.value);
+      const s = Number(sliders.saturate.value);
+      const t = Number(sliders.temp.value);
+
+      vals.brightness.textContent = `${b}%`;
+      vals.contrast.textContent = `${c}%`;
+      vals.saturate.textContent = `${s}%`;
+      vals.temp.textContent = t > 0 ? `+${t}` : `${t}`;
+
+      const filterStr = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+      labSvg.style.filter = filterStr;
+      readout.textContent = `CSS: ${filterStr}`;
+
+      // 模擬色溫冷暖疊加
+      if (t > 0) {
+        tempOverlay.style.backgroundColor = '#FF8A2B';
+        tempOverlay.style.opacity = (t / 100).toFixed(2);
+      } else if (t < 0) {
+        tempOverlay.style.backgroundColor = '#2E7DD1';
+        tempOverlay.style.opacity = (Math.abs(t) / 100).toFixed(2);
+      } else {
+        tempOverlay.style.backgroundColor = 'transparent';
+        tempOverlay.style.opacity = '0';
+      }
+
+      activePresetLabel.textContent = `目前效果：${labelText}`;
+    }
+
+    function applyPreset(presetKey) {
+      const p = presets[presetKey];
+      if (!p) return;
+      sliders.brightness.value = p.brightness;
+      sliders.contrast.value = p.contrast;
+      sliders.saturate.value = p.saturate;
+      sliders.temp.value = p.temp;
+
+      presetBtns.forEach(btn => {
+        if (btn.dataset.preset === presetKey) {
+          btn.classList.add('bg-charcoal', 'text-paper', 'border-charcoal');
+          btn.classList.remove('bg-paper', 'border-charcoal/15');
+        } else {
+          btn.classList.remove('bg-charcoal', 'text-paper', 'border-charcoal');
+          btn.classList.add('bg-paper', 'border-charcoal/15');
+        }
+      });
+
+      updateLabVisuals(p.label);
+    }
+
+    Object.values(sliders).forEach(slider => {
+      slider.addEventListener('input', () => {
+        presetBtns.forEach(btn => {
+          btn.classList.remove('bg-charcoal', 'text-paper', 'border-charcoal');
+          btn.classList.add('bg-paper', 'border-charcoal/15');
+        });
+        updateLabVisuals('自訂參數');
+      });
+    });
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    resetLabBtn.addEventListener('click', () => applyPreset('original'));
+
+    toggleGrid.addEventListener('change', (e) => {
+      gridOverlay.style.opacity = e.target.checked ? '1' : '0';
+    });
+  </script>
+</body>
+</html>
